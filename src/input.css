@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-color1: #DBE1F0;
+  --color-color2: #A7D0D8;
+  --color-color3: #ABCDDD;
+  --color-color4: #E0C323;
+  --color-color5: #75A5B8;
+  --color-sky-brand: #75A5B8;
+  --color-sky-deep: #528397;
+  --color-navy-anchor: #2B4257;
+  --color-surface-light: #F4F7FC;
+  --color-surface-dark: #0F1722;
+  --color-card-dark: #162231;
+}
+
+:root {
+  --color1: #DBE1F0;
+  --color2: #A7D0D8;
+  --color3: #ABCDDD;
+  --color4: #E0C323;
+  --color5: #75A5B8;
+  --color-anchor: #2B4257;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 15.5px; /* Calibrado para pantallas 100% + Windows 125% */
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body {
+    @apply bg-[#F4F7FC] text-slate-800 dark:bg-[#0F1722] dark:text-slate-100 antialiased transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Tarjetas y superficies limpias */
+  .card-surface {
+    @apply bg-white dark:bg-[#162231] border border-[#A7D0D8]/65 dark:border-slate-700/70 rounded-2xl shadow-xs transition-colors duration-200;
+  }
+
+  /* 10% ACENTO DORADO: + Incluir / Guardar */
+  .btn-primary-action {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#E0C323] hover:bg-[#d3b61a] active:scale-[0.99] text-slate-900 font-bold text-sm border border-[#c7ab16] shadow-xs transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer;
+  }
+
+  /* 30% AZUL ACERO INSTITUCIONAL: Siguiente / Reporte PDF */
+  .btn-pdf-action {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#3F6D81] hover:bg-[#2F5566] text-white font-bold text-sm shadow-xs transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer;
+  }
+
+  /* Botón Editar / Modificar uniforme */
+  .btn-edit-action {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#DBE1F0] text-[#3F6A7C] dark:bg-[#75A5B8]/20 dark:text-[#A7D0D8] hover:bg-[#528397] hover:text-white font-semibold text-xs transition-all duration-150 cursor-pointer;
+  }
+
+  /* Botón Eliminar / Anular uniforme */
+  .btn-delete-action {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/12 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 hover:bg-rose-600 hover:text-white font-semibold text-xs transition-all duration-150 cursor-pointer;
+  }
+
+  /* Botón Secundario / Cancelar */
+  .btn-secondary-action {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm border border-slate-300 dark:border-slate-700 transition-all duration-150 cursor-pointer;
+  }
+
+  /* Inputs nítidos y bien proporcionados */
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#0F1722] px-3.5 py-2.5 text-[14.5px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#75A5B8] focus:border-[#528397] transition-all duration-150;
+  }
+
+  .input-field-error {
+    @apply !border-rose-500 !ring-rose-500/30 focus:!ring-rose-500 focus:!border-rose-500;
+  }
+
+  .input-field-valid {
+    @apply !border-emerald-500/80 focus:!ring-emerald-500/30 focus:!border-emerald-500;
+  }
+
+  .field-label {
+    @apply block text-[11.5px] font-bold uppercase tracking-wide text-slate-700 dark:text-slate-200 mb-1.5;
+  }
+
+  .field-hint {
+    @apply text-[11.5px] text-slate-500 dark:text-slate-400 mt-1;
+  }
+
+  .field-error-msg {
+    @apply text-[11.5px] text-rose-600 dark:text-rose-400 font-semibold mt-1 flex items-center gap-1;
+  }
+
+  /* Cabecera de Modal en Azul Acero Medio (#386274) */
+  .modal-header-sky {
+    @apply bg-[#386274] dark:bg-[#1E3342] border-b border-[#2C4E5D] dark:border-slate-700 px-6 py-4 flex items-center justify-between shrink-0;
+  }
+
+  .modal-header-sky h3 {
+    @apply !text-white tracking-tight;
+  }
+
+  .modal-header-sky p {
+    @apply !text-white/90 text-[13px];
+  }
+
+  .modal-header-sky button {
+    @apply !text-white/85 hover:!text-white hover:!bg-white/15;
+  }
+
+  .modal-header-icon {
+    @apply w-10 h-10 rounded-xl bg-white/15 border border-white/25 text-[#E0C323] flex items-center justify-center shrink-0;
+  }
+
+  /* Barra de Pasos Minimalista tipo Pestaña */
+  .wizard-steps-bar {
+    @apply px-6 bg-white dark:bg-[#162231] border-b border-slate-200 dark:border-slate-700/80 flex items-center gap-6 shrink-0;
+  }
+
+  .wizard-step-pill {
+    @apply flex items-center gap-2 py-3 text-xs font-bold border-b-2 transition-all duration-150 -mb-px;
+  }
+
+  .wizard-step-pill.active {
+    @apply border-[#528397] dark:border-[#A7D0D8] text-[#2B4257] dark:text-white;
+  }
+
+  .wizard-step-pill.active .wizard-step-num {
+    @apply bg-[#528397] text-white;
+  }
+
+  .wizard-step-pill.inactive {
+    @apply border-transparent text-slate-500 dark:text-slate-400;
+  }
+
+  .wizard-step-pill.inactive .wizard-step-num {
+    @apply bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400;
+  }
+
+  .wizard-step-num {
+    @apply w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold shrink-0;
+  }
+
+  /* Tablas clínicas modernas en azul cielo institucional */
+  .clinical-table {
+    @apply w-full text-left border-collapse text-[14.5px];
+  }
+
+  .clinical-table thead tr,
+  .datatable-table thead tr {
+    @apply bg-[#3F6D81] dark:bg-[#2B4257] text-white;
+  }
+
+  .clinical-table th,
+  .datatable-table th {
+    @apply px-4 py-3.5 font-bold text-[12.5px] uppercase tracking-wider whitespace-nowrap;
+  }
+
+  .clinical-table tbody tr,
+  .datatable-table tbody tr {
+    @apply border-b border-[#DBE1F0] dark:border-slate-700/60 hover:bg-[#DBE1F0]/50 dark:hover:bg-slate-800/60 transition-colors;
+  }
+
+  .clinical-table td,
+  .datatable-table td {
+    @apply px-4 py-3.5 text-[14px] text-slate-700 dark:text-slate-200 align-middle;
+  }
+}
+
+/* ============================================================================
+   1. ÍCONOS DE CABECERA DE MÓDULOS EN AZUL CLARO (CLARO Y OSCURO)
+   ============================================================================ */
+#main-shell .bg-\[\#1B3B4B\],
+#main-shell .bg-\[\#2B4257\] {
+  background-color: #DBE1F0 !important;
+  color: #528397 !important;
+  border: 1px solid #A7D0D8 !important;
+}
+
+#main-shell .bg-\[\#1B3B4B\] *,
+#main-shell .bg-\[\#2B4257\] * {
+  color: #528397 !important;
+  stroke: #528397 !important;
+}
+
+.dark #main-shell .bg-\[\#1B3B4B\],
+.dark #main-shell .bg-\[\#2B4257\] {
+  background-color: rgba(117, 165, 184, 0.18) !important;
+  color: #A7D0D8 !important;
+  border: 1px solid rgba(167, 208, 216, 0.3) !important;
+}
+
+.dark #main-shell .bg-\[\#1B3B4B\] *,
+.dark #main-shell .bg-\[\#2B4257\] * {
+  color: #A7D0D8 !important;
+  stroke: #A7D0D8 !important;
+}
+
+/* ============================================================================
+   2. SIDEBAR SIN SCROLLBAR GRIS Y ENLACES COMPACTOS AL 100%
+   ============================================================================ */
+#sidebar nav {
+  scrollbar-width: none;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+#sidebar nav::-webkit-scrollbar {
+  display: none;
+}
+
+#sidebar nav a {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  font-size: 0.9rem !important;
+}
+
+/* ============================================================================
+   3. PROPORCIÓN HORIZONTAL DE MODALES, VALIDACIÓN Y FONDO DE FORMULARIOS
+   ============================================================================ */
+[data-modal-backdrop] > div:not(#miniGameModal > div) {
+  width: 100% !important;
+  max-width: 48rem !important;
+}
+
+[data-modal-backdrop] form {
+  background-color: #F7F9FC;
+}
+
+.dark [data-modal-backdrop] form {
+  background-color: #111A27;
+}
+
+[data-modal-backdrop] form > div:last-child {
+  background-color: #EEF3F9 !important;
+  border-top-color: #CBD8E6 !important;
+}
+
+.dark [data-modal-backdrop] form > div:last-child {
+  background-color: #162231 !important;
+  border-top-color: #334155 !important;
+}
+
+[data-modal-backdrop] form > div:last-child > span {
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+
+.dark [data-modal-backdrop] form > div:last-child > span {
+  color: #CBD5E1 !important;
+}
+
+[data-field-group] div:has(.input-field-error) {
+  @apply !border-rose-500 ring-2 ring-rose-500/20;
+}
+
+/* Simple-DataTables Tailwind Override */
+.datatable-wrapper .datatable-top,
+.datatable-wrapper .datatable-bottom {
+  @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-3 px-1;
+}
+
+.datatable-wrapper .datatable-input,
+.datatable-wrapper .datatable-selector {
+  @apply rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-[#0F1722] px-4 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#75A5B8];
+}
+
+.datatable-wrapper .datatable-pagination ul {
+  @apply flex items-center gap-1 list-none p-0 m-0;
+}
+
+.datatable-wrapper .datatable-pagination a {
+  @apply px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-[#ABCDDD]/60 dark:hover:bg-slate-700 transition-colors;
+}
+
+.datatable-wrapper .datatable-pagination .datatable-active a {
+  @apply bg-[#3F6D81] text-white font-bold;
+}
+
+.datatable-wrapper .datatable-info {
+  @apply text-xs text-slate-600 dark:text-slate-400;
+}
+
+/* Driver.js Custom Theme */
+.driver-popover.sistema-tour-popover {
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1px solid #A7D0D8;
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15);
+  padding: 1.25rem;
+}
+
+.dark .driver-popover.sistema-tour-popover {
+  background-color: #162231;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+.driver-popover.sistema-tour-popover .driver-popover-title {
+  color: #2B4257;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.dark .driver-popover.sistema-tour-popover .driver-popover-title {
+  color: #E0C323;
+}
+
+.driver-popover.sistema-tour-popover .driver-popover-description {
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dark .driver-popover.sistema-tour-popover .driver-popover-description {
+  color: #cbd5e1;
+}
+
+.driver-popover.sistema-tour-popover .driver-popover-next-btn {
+  background-color: #E0C323 !important;
+  color: #0f172a !important;
+  border: none !important;
+  border-radius: 0.625rem !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.driver-popover.sistema-tour-popover .driver-popover-prev-btn {
+  background-color: #DBE1F0 !important;
+  color: #2B4257 !important;
+  border: none !important;
+  border-radius: 0.625rem !important;
+  text-shadow: none !important;
+  padding: 0.5rem 1rem !important;
+}

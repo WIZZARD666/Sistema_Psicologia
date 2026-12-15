@@ -33,7 +33,7 @@ class ComposerStaticInitbb4a8ccffe76794482eca4aa9097d924
     public static $prefixDirsPsr4 = array (
         'Yahir\\Compo\\' => 
         array (
-            0 => __DIR__ . '/../..' . '/Model',
+            0 => __DIR__ . '/../..' . '/app/Model',
         ),
         'Svg\\' => 
         array (

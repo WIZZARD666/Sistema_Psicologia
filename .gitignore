@@ -1,0 +1,10 @@
+vendor/
+node_modules/
+.vscode/
+static/css/app.css
+composer.lock
+
+/storage/keys/*.pem
+/storage/ratelimit/*
+/storage/backups/*.sql
+!/storage/.htaccess

@@ -4,7 +4,7 @@
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Yahir\\Compo\\": "Model/"
+            "Yahir\\Compo\\": "app/Model/"
         }
     },
     "minimum-stability": "stable",

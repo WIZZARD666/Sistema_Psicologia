@@ -1,0 +1,29 @@
+{
+  "name": "sistema_psicologia",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000w\u0000i\u0000.\u0000g\u0000i\u0000t\u0000h\u0000u\u0000b\u0000.\u0000i\u0000o\u0000\r\u0000 \u0000",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./static/css/app.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WIZZARD666/Sistema_Psicologia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/WIZZARD666/Sistema_Psicologia/issues"
+  },
+  "homepage": "https://github.com/WIZZARD666/Sistema_Psicologia#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "lucide": "^1.91.0"
+  }
+}

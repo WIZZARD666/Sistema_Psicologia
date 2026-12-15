@@ -24,9 +24,9 @@ if (!empty($_GET['pagina'])){
 	$id = ""; 
 	$usu = "";
 
-	if(is_file("Model/Verifica.php")){
+	if(is_file("app/Model/Verifica.php")){
 		
-		require_once("Model/Verifica.php");
+		require_once("app/Model/Verifica.php");
 
 		$v = new Verifica();
 
@@ -44,8 +44,8 @@ if (!empty($_GET['pagina'])){
 	}
 
 //importa el controlador de la página
-if (is_file("Controller/".$pagina.".php"))
-{ require_once("Controller/".$pagina.".php"); }
+if (is_file("app/Controller/".$pagina.".php"))
+{ require_once("app/Controller/".$pagina.".php"); }
 else
 { echo "page not found"; }
 
